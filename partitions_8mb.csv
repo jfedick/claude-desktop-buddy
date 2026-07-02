@@ -1,0 +1,11 @@
+# Name,   Type, SubType, Offset,  Size, Flags
+# For the M5StickC Plus2's 8MB flash. Same single-app-slot shape as the
+# original no_ota.csv (this firmware has no OTA update mechanism, it's
+# flashed over USB), just resized: app0 gets headroom for growth, and the
+# rest goes to spiffs (LittleFS) so multiple GIF character packs (up to
+# 1.8MB each per the README) actually fit, instead of barely one.
+nvs,      data, nvs,     0x9000,  0x5000,
+otadata,  data, ota,     0xe000,  0x2000,
+app0,     app,  ota_0,   0x10000, 0x300000,
+spiffs,   data, spiffs,  0x310000,0x4E0000,
+coredump, data, coredump,0x7F0000,0x10000,
